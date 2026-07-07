@@ -1,0 +1,304 @@
+===========================================
+PRIMORA — WEBSITE INFO (primora.xyz)
+===========================================
+Source: https://primora.xyz/ (+ /framework, /purpose)
+Note: Primora is a B2B blockchain growth/advisory firm, not a SaaS product.
+There is no self-serve pricing page — engagement is via an application
+process ("Aiden"), so the "Pricing section" below reflects that reality
+instead of invented numbers.
+
+-------------------------------------------
+1. BRAND NAME
+-------------------------------------------
+Primora
+
+-------------------------------------------
+2. TAGLINE
+-------------------------------------------
+"Strategic partner for blockchain founders"
+(meta title tagline used site-wide)
+
+-------------------------------------------
+3. ONE-LINER
+-------------------------------------------
+"Primora works with a small number of blockchain founders pre and post
+TGE. Selective, hands-on, and built for the long game."
+
+Alternate one-liner (used as sub-hero/footer line across all pages):
+"Turning early momentum into durable adoption, revenue, and long-term
+ecosystem value."
+
+-------------------------------------------
+4. BRAND VOICE
+-------------------------------------------
+- Confident, authoritative, and selective — speaks like an exclusive
+  advisory firm, not a marketing agency.
+- Structural/architectural language ("systems," "structure," "engineered,"
+  "compounding," "durable," "foundation").
+- Short, declarative sentences mixed with longer explanatory ones.
+- Contrarian framing (e.g. "Anyone can generate attention. Few can
+  sustain adoption.") — positions Primora against hype-driven Web3 norms.
+- No fluff/no exclamation marks; serious, almost philosophical tone in
+  the "Purpose" section (systems thinking, software becoming "denser").
+- Data-backed credibility statements (e.g. "$3.5M before Primora. $680M
+  after.").
+
+-------------------------------------------
+5. COLOURS
+-------------------------------------------
+(Inferred from imagery/assets — exact hex not exposed in page markup,
+described as seen):
+- Deep purple/violet background (dominant brand color, seen in CTA
+  section backgrounds)
+- Black background (used in hero/dither imagery sections)
+- Orange/amber accent (small square dot patterns scattered over purple
+  CTA backgrounds — "CTA Left," "CTA Right," "CTA Mobile Bg" graphics)
+- White/off-white text on dark backgrounds
+- Overall palette: dark (black/purple) base + orange accent dots —
+  premium, moody, "Web3 crypto-native" aesthetic rather than bright/corporate
+
+-------------------------------------------
+6. NAVIGATION MENU
+-------------------------------------------
+- Framework → /framework
+- Purpose → /purpose
+- Insights → /insights
+- Events → /events
+- Contact → /contact
+- Persistent CTA button in nav: "Talk to Aiden"
+- Logo links back to home ("/")
+
+-------------------------------------------
+7. HERO SECTION
+-------------------------------------------
+Headline: "We build what lasts"
+Subhead: "Turning early momentum into durable adoption, revenue, and
+long-term ecosystem value."
+CTA button: "Talk to Aiden"
+Visual: Animated/decorative hero background lines (SVG), plus a
+horizontal marquee/logo strip beneath the hero.
+
+(Framework page hero variant)
+Headline: "You build the product. We help it scale."
+Subhead: "Primora works alongside ambitious founders to strengthen
+product foundations, engineer durable engagement, and structure the
+path to large-scale adoption."
+CTA: "Talk to Aiden"
+
+(Purpose page hero variant)
+Headline: "Anyone can generate attention. Few can sustain adoption."
+
+-------------------------------------------
+8. SHADERS / BACKGROUND ELEMENTS
+-------------------------------------------
+- Hero: layered SVG line-art background ("Hero BG lines.svg") giving a
+  subtle grid/technical feel behind the headline.
+- Marquee logo strips (scrolling/looping SVG rows) directly under hero
+  and again in the footer ("Home Marquee N/R," "footer marquee logo").
+- Dithered duotone photography used throughout the "Who we work with"
+  and "Events" sections — black/purple and orange/purple dot-pattern
+  (dithered/halftone) treatment applied to real photos, reinforcing the
+  moody, textured aesthetic instead of flat imagery.
+- Decorative inline background SVGs flanking stat sections ("Inline BG
+  Left/Right").
+- CTA sections use a purple background overlaid with scattered small
+  orange square dots forming a dense, grid-like pattern ("CTA Left,"
+  "CTA Right," "CTA Mobile Bg") — the site's signature textured-shader
+  look for all call-to-action blocks.
+- 3D-rendered graphic of layered/stacked blocks on a grid in the
+  "Purpose" page (visualizing "efficiency of structure").
+
+-------------------------------------------
+9. SCROLL AREAS / SECTION FLOW
+-------------------------------------------
+Homepage scroll order:
+1. Hero ("We build what lasts") + logo marquee
+2. "Find your first real users" → "What we've learned matters most"
+   (link to Framework)
+3. Impact stats band (3M+ / $1B+ / $100M+ / $10M+)
+4. Mission statement: "Scaling the ecosystems behind tomorrow's builders"
+5. "Who we work with" — 6 criteria cards with photography
+6. "The Primora network" — logo grid (exchanges/wallets) + Projects
+   logo grid
+7. "Our events and our podcasts" — events teaser + podcast list
+8. "Latest insights" — 3 featured articles
+9. "Enter through Aiden" — CTA block
+10. Footer
+
+Framework page scroll order:
+1. Hero + 4 core offering blocks (Early growth, Product architecture,
+   Capital positioning, Scale & transition)
+2. "How we work" — 4-stage process (Validation, Engagement,
+   Syndication, Institutionalization)
+3. "$680M+" proof-point stat block
+4. CTA ("Enter through Aiden")
+5. Footer
+
+Purpose page scroll order:
+1. Hero statement
+2. "Industry problem" — 3 problem cards (Wrong Incentives, Premature
+   Scale, Broken Momentum)
+3. "What we believe" — long-form philosophy copy
+4. "It will be defined by efficiency of structure" + 3D graphic
+5. "A different operating mindset" — Conventional vs. Primora way
+   comparison table
+6. CTA ("Build beyond the current cycle")
+7. Footer
+
+-------------------------------------------
+10. FEATURES SECTION
+-------------------------------------------
+(Framed as "what we do" / core offerings rather than product features)
+
+1. Early growth & user acquisition — "Find your first real users."
+   Turn traction into growth; help teams acquire early adopters and
+   convert momentum into measurable, compounding adoption.
+
+2. Product & engagement architecture — "Design products people return
+   to." Align product mechanics, monetization logic, and participation
+   systems before scale; structure incentives, user pathways, and
+   growth loops.
+
+3. Capital & strategic positioning — "Raise capital from the right
+   partners." Coordinate fundraising, ecosystem partnerships, and
+   market positioning to accelerate growth without compromising
+   structure.
+
+4. Scale & transition strategy — "Scale without breaking the system."
+   Help teams navigate growth milestones, expansion phases, and
+   structural upgrades as complexity increases.
+
+Process framework ("how we work"):
+- Validation → Scaling with substance
+- Engagement → Engineered participation
+- Syndication → Leverage tractions
+- Institutionalization → Scale requires discipline
+
+Homepage "Who we work with" criteria (6 cards):
+- Solving real problems
+- Early momentum
+- Consistency
+- Building with intent
+- Open mind
+- Endurance
+
+-------------------------------------------
+11. PRICING SECTION
+-------------------------------------------
+No public pricing exists on the site. Primora does not list packages,
+tiers, or fees. Engagement model is described as:
+- Selective ("works with a small number of blockchain founders")
+- Application/qualification-based, entered through an interactive
+  process called "Aiden" (not a human sales rep — described as a
+  structured intake/entry point)
+- Positioned as long-term aligned participation rather than fixed-fee
+  services: "Fixed fee services" (Conventional) vs. "Long-term aligned
+  participation" (Primora way) — implying an equity/revenue-aligned or
+  retainer-style partnership rather than one-off pricing.
+There is no visible pricing table, plans, or cost figures anywhere on
+the site.
+
+-------------------------------------------
+12. CALL TO ACTION
+-------------------------------------------
+Primary CTA (repeated site-wide, in nav and all major sections):
+"Talk to Aiden"
+
+Section-specific CTA copy:
+- Homepage: "Enter through Aiden" — "Primora works with a focused group
+  of teams each cycle. Aiden is our structured entry point — an
+  interactive process designed to understand your product, traction,
+  and growth ambition."
+- Framework page: same "Enter through Aiden" block, identical copy.
+- Purpose page: "Build beyond the current cycle" — "Markets move.
+  Interfaces evolve. Incentives shift. What endures is structure. If
+  your ambition extends past momentum, [Talk to Aiden]."
+
+-------------------------------------------
+13. CARDS
+-------------------------------------------
+A) Impact stat cards (homepage):
+   - 3M+ — Users Enabled — "Delivered through Primora's growth and
+     adoption systems."
+   - $1B+ — Capital Activated — "Liquidity and participation mobilized
+     across networks built for scale."
+   - $100M+ — Raised — "Capital secured through strategic positioning
+     and investor alignment."
+   - $10M+ — Revenue Generated — "Sustainable economic output driven
+     through durable product and growth systems."
+
+B) "Who we work with" criteria cards (6, each with a dithered photo):
+   Solving real problems / Early momentum / Consistency / Building with
+   intent / Open mind / Endurance (full descriptions in Features
+   section above).
+
+C) Framework offering cards (4): Early growth & user acquisition,
+   Product & engagement architecture, Capital & strategic positioning,
+   Scale & transition strategy.
+
+D) Framework process cards (4): Validation, Engagement, Syndication,
+   Institutionalization.
+
+E) Purpose "industry problem" cards (3):
+   - Wrong Incentives — "Most teams chase speed and visibility instead
+     of building something solid."
+   - Premature Scale — "Growth happens before the product is stable,
+     and issues surface later."
+   - Broken Momentum — "Product, growth, and capital move separately,
+     so progress doesn't compound."
+
+F) Purpose "Conventional vs. Primora way" comparison rows:
+   - Advisory-first engagement → Embedded, execution-aligned partnership
+   - Campaign-driven growth → Structured, sequenced growth architecture
+   - Metrics optimized in isolation → Product, participation, and
+     capital aligned
+   - Milestone-based involvement → Continuity across stages
+   - Fixed fee services → Long-term aligned participation
+
+G) Insights article cards (homepage, 3 featured):
+   - "The Anti-Giant Playbook: 5 Scaling Lessons from JumpCloud CEO
+     Rajat Bhargava" — Strategy, July 3, 2026, by James Calloway
+   - "Plume Network Growth Breakdown: The Ecosystem Evolution of an RWA
+     Chain" — Industry, June 26, 2026, by Mark Elliot
+   - "Notion Growth Breakdown: How a Note-Taking App Grew to 100M
+     Users" — Strategy, June 17, 2026, by Sophie Dubois
+
+H) Podcast list cards (homepage):
+   - "Fireside Chat with Wesley Xia: Future of Web 3.0, Blockchain, and
+     Metaverse" — Wesley Xia, Pat Yiu
+   - "2022 Blockchain Outlook and the Future of Centralized Exchanges"
+   - "Web3 Regulation: Game-Changer or Hindrance?" — Nicole Fan &
+     Wesley Xia
+
+-------------------------------------------
+14. FOOTER
+-------------------------------------------
+- Logo + one-liner: "Turning early momentum into durable adoption,
+  revenue, and long-term ecosystem value."
+- Repeated scrolling marquee logo strip
+- Nav links: Framework, Purpose, Insights, Events, Contact
+- Social links:
+  - X (Twitter): https://x.com/primoraxyz
+  - LinkedIn: https://www.linkedin.com/company/primoraxyz
+  - YouTube: https://www.youtube.com/@primoraxyz
+  - TikTok: https://www.tiktok.com/@primoraxyz
+  - Instagram: https://www.instagram.com/primoraxyz/
+- CTA button: "Talk to Aiden"
+- Copyright: "© 2026 Primora. All rights reserved"
+- Legal links: Privacy policy, Terms & Conditions
+
+-------------------------------------------
+ADDITIONAL CONTEXT
+-------------------------------------------
+- Network/ecosystem logos shown as social proof: Binance, Coinbase,
+  Gate.io, Bybit, Bitget, OKX Wallet, OKX, HTX, MEXC, Sui, Trust Wallet,
+  CoinDesk.
+- Project logos shown: Scroll, Zebec, Momentum, PIN AI, AIUSD, Beep,
+  AV, Sonic, Supra, CyberConnect, Galxe, ZeroBase.
+- Proof point (Framework page): "$3.5M before Primora. $680M after. The
+  difference isn't marketing — it's execution."
+- Core philosophy line (Purpose page): "Software will not become
+  simpler. It will become denser." — extended thesis on interfaces
+  shifting from destinations to connective/orchestration layers, and
+  value being defined by "efficiency of structure" rather than feature
+  accumulation.
