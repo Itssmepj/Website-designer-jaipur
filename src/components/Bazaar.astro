@@ -1,0 +1,170 @@
+---
+// A Pink City bazaar. Every shop opens, one at a time: its shutter rolls up, the garland goes on,
+// a map pin lands on the roof and people walk over. Drawn in a 1450 x 570 box: five shops, one every 290, edge to edge.
+import { shops, START } from '../data/shops';
+import { inside } from '../data/interiors';
+const BAY = 290;
+const opening = 'M-109.2 372V236C-109.2 224 -100.1 220 -93.6 212C-85.8 202 -70.2 205 -62.4 197C-52 189 -33.8 194 -23.4 187C-13 183 -5.2 181 0 172C5.2 181 13 183 23.4 187C33.8 194 52 189 62.4 197C70.2 205 85.8 202 93.6 212C100.1 220 109.2 224 109.2 236V372Z';
+const jharokha = 'M-15 48V20C-15 15 -12 14 -10 11C-9 8 -6 7 -4 5C-2 4 -1 2 0 -2C1 2 2 4 4 5C6 7 9 8 10 11C12 14 15 15 15 20V48Z';
+const bays = [-2, -1, 0, 1, 2];
+const garland = [-76, 0, 76].flatMap((c) => Array.from({ length: 17 }, (_, k) => { const t = k / 16; return { x: c - 38 + t * 76, y: 166 + 17 * 4 * t * (1 - t) }; }));
+const tints = ['#dd9f8a', '#d99781', '#e0a591'];
+
+const people = [
+  { at: -150, k: 1.02, skin: '#8f5a41', top: '#f7efe6', leg: '#e3d3c5', wrap: '#b8442f' },
+  { at: -121, k: .95, skin: '#a86f52', sari: '#3d6288', drape: '#e3b468' },
+  { at: 118, k: .97, skin: '#9a6248', sari: '#4f7a66', drape: '#f0dcc0' },
+  { at: 150, k: 1, skin: '#a86f52', top: '#d9a24a', leg: '#f7efe6' },
+  { at: 173, k: .64, skin: '#a86f52', top: '#a84c38', leg: '#5a6b78' },
+];
+---
+<div class="street" id="bazaar">
+  <svg viewBox="-725 -120 1450 570" role="group" aria-label="A Jaipur bazaar. Choose a shop to open it.">
+    <defs>
+      <clipPath id="bz-open"><path d={opening} /></clipPath>
+      <pattern id="bz-slat" width="20" height="7" patternUnits="userSpaceOnUse"><rect width="20" height="7" fill="#bd7f6b" /><path d="M0 6.5H20" stroke="#a5664f" stroke-width=".9" /><path d="M0 .8H20" stroke="#ca917e" stroke-width=".8" /></pattern>
+      <pattern id="bz-merlon" width="15" height="14" patternUnits="userSpaceOnUse"><path d="M1.6 14V6.5Q1.6 3.4 4.4 2.6Q6.6 2 7.5 0Q8.4 2 10.6 2.6Q13.4 3.4 13.4 6.5V14Z" fill="#e3ab97" /><path d="M10.6 2.6Q13.4 3.4 13.4 6.5V14H11Z" fill="#cc8a74" /></pattern>
+      <pattern id="bz-jali" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M5 0L0 5" stroke="#fbeade" stroke-opacity=".8" stroke-width=".6" /></pattern>
+      <pattern id="bz-band" width="14" height="9" patternUnits="userSpaceOnUse"><path d="M0 8Q7 -4 14 8M7 8V4.4M4.6 8Q5 5.6 7 4.4Q9 5.6 9.4 8" fill="none" stroke="#fbeade" stroke-width=".8" /></pattern>
+      <linearGradient id="bz-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c98d" /><stop offset=".55" stop-color="#fbe6c2" /><stop offset="1" stop-color="#f7dcb4" /></linearGradient>
+      <linearGradient id="bz-age" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14" /><stop offset=".5" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#7c3425" stop-opacity=".16" /></linearGradient>
+      <linearGradient id="bz-spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd48a" stop-opacity=".75" /><stop offset="1" stop-color="#ffd48a" stop-opacity="0" /></linearGradient>
+      <linearGradient id="bz-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cfc0" /><stop offset="1" stop-color="#fae6db" /></linearGradient>
+      <linearGradient id="bz-road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcc0b2" /><stop offset="1" stop-color="#f1e2d9" /></linearGradient>
+      {/* a small projecting window; the light behind it comes from --glass on the bay */}
+      <symbol id="bz-win" viewBox="-28 -20 56 86" overflow="visible">
+        <path d="M22 4L26 10V62H20Z" fill="#8f3e2c" opacity=".18" /><path d="M-20 5H20V56H-20Z" fill="#cf8d77" /><path d="M14 5H20V56H14Z" fill="#bb7660" />
+        <path d={jharokha} transform="translate(-1 9) scale(.86 .76)" style="fill:var(--glass)" /><path d={jharokha} transform="translate(-1 9) scale(.86 .76)" fill="none" stroke="#fbeade" stroke-width="1.1" />
+        <rect x="-20" y="43" width="40" height="11" fill="#d99a85" /><rect x="-20" y="43" width="40" height="11" fill="url(#bz-jali)" />
+        <path d="M-25 5Q-14 2 -9 -7Q-4 -11 0 -12Q4 -11 9 -7Q14 2 25 5Z" fill="#ebb9a6" /><path d="M0 -12Q4 -11 9 -7Q14 2 25 5H8Q6 -6 0 -12Z" fill="#d2937d" />
+        <path d="M-26 5H26L24 8H-24ZM-22 54H22V57H-22Z" fill="#fbeade" /><path d="M-18 57H18L10 63H-10Z" fill="#c17e68" />
+      </symbol>
+      {/* the wide balcony on the taller houses */}
+      <symbol id="bz-balcony" viewBox="-60 -10 120 126" overflow="visible">
+        <path d="M46 34L54 42V104H42Z" fill="#8f3e2c" opacity=".18" /><path d="M-44 34H44V96H-44Z" fill="#cf8d77" /><path d="M34 34H44V96H34Z" fill="#bb7660" />
+        {[[-28, .8], [0, 1], [28, .8]].map(([x, k]) => <><path d={jharokha} transform={`translate(${x} ${41 + (1 - k) * 22}) scale(${k * .88} ${k * .82})`} style="fill:var(--glass)" /><path d={jharokha} transform={`translate(${x} ${41 + (1 - k) * 22}) scale(${k * .88} ${k * .82})`} fill="none" stroke="#fbeade" stroke-width="1.2" /></>)}
+        <path d="M-14 36V80M14 36V80" stroke="#e8b6a3" stroke-width="2.4" />
+        <rect x="-46" y="80" width="92" height="16" fill="#d99a85" /><rect x="-46" y="80" width="92" height="16" fill="url(#bz-jali)" />
+        <path d="M-56 36C-38 32 -28 8 0 5C28 8 38 32 56 36Z" fill="#ebb9a6" /><path d="M0 5C28 8 38 32 56 36H30C26 20 14 9 0 5Z" fill="#d2937d" /><path d="M-40 33C-28 26 -18 13 0 11C18 13 28 26 40 33" fill="none" stroke="#fbeade" stroke-width=".9" />
+        <path d="M-57 35H57L54 39H-54ZM-48 95H48V98.5H-48Z" fill="#fbeade" /><path d="M-40 98H40L24 108H-24Z" fill="#c17e68" /><path d="M0 5V-5M-24 13V6M24 13V6" stroke="#d3a04e" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="bz-chhatri" viewBox="-26 -60 52 80" overflow="visible">
+        <path d="M-15 -18V14M-5 -18V14M5 -18V14" stroke="#dba08b" stroke-width="3" /><path d="M15 -18V14" stroke="#c07c66" stroke-width="3" /><path d="M-20 -21C-23 -34 -10 -38 -4 -45C-1 -47 0 -49 0 -52C0 -49 1 -47 4 -45C10 -38 23 -34 20 -21Z" fill="#ebb9a6" /><path d="M0 -52C0 -49 1 -47 4 -45C10 -38 23 -34 20 -21H7C11 -34 5 -44 0 -52Z" fill="#d2937d" /><path d="M-25 -22H25L22 -17H-22Z" fill="#fbeade" /><path d="M0 -50V-59" stroke="#d3a04e" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="bz-sprig" viewBox="-12 -12 24 24" overflow="visible">
+        <g fill="none" stroke="#fbeade" stroke-width="1" stroke-linecap="round"><path d="M0 -3C-3 -8 3 -8 0 -3C5 -6 6 0 0 -1C5 3 0 6 -.5 0C-4 5 -7 1 -1 -1C-7 -1 -5 -7 0 -3" /><path d="M0 3C1 8 -4 11 -9 10M-1 8C3 8 6 10 7 13M-4 10C-5 7 -8 6 -10 7" /></g>
+      </symbol>
+      <symbol id="bz-bird" viewBox="-8 -9 16 10" overflow="visible"><path d="M-9 -2L-3 -6Q0 -8 2 -7Q3 -10 5.4 -9Q6.6 -8.6 8 -7.6L6 -7Q6 -2 1 -1L-3 -1.4Z" fill="#8a6a66" /><path d="M0 -1V1M2 -1V1" stroke="#8a6a66" stroke-width=".8" /></symbol>
+    </defs>
+
+    <rect x="-1365" y="370" width="2730" height="32" fill="#f3e0d5" /><rect x="-1365" y="370" width="2730" height="7" fill="#7c3425" opacity=".13" />
+    <path d={Array.from({ length: 46 }, (_, k) => `M${-1360 + k * 60 + (k % 3) * 7} 377L${-1366 + k * 60 + (k % 3) * 7} 400`).join('')} stroke="#e2c8ba" />
+    <rect x="-1365" y="400" width="2730" height="4" fill="#cfae9e" /><rect x="-1365" y="404" width="2730" height="46" fill="url(#bz-road)" />
+
+    {bays.map((i) => {
+      const n = i + 2, shop = shops[n], high = i % 2 !== 0, top = high ? 34 : 54;
+      return (
+        <g class:list={['bay', 'shop', { on: n === START }]} transform={`translate(${i * BAY} 0)`} role="button" tabindex={n === START ? 0 : -1} aria-pressed={n === START ? 'true' : 'false'} aria-label={shop.label}>
+          {!high && i !== 0 && [-92, 92].map((x) => <use href="#bz-chhatri" x={x - 20} y="-8" width="40" height="61.5" />)}
+          <g transform={`translate(0 ${top})`}><rect x="-145.4" y="-14" width="290.8" height="14" fill="url(#bz-merlon)" /></g>
+          <rect x="-145.4" y={top} width="290.8" height={372 - top} fill={tints[(i + 6) % 3]} /><rect x="-145.4" y={top} width="290.8" height={372 - top} fill="url(#bz-age)" />
+          {high && <path d={`M145 ${top}L158 ${top + 16}V54H145Z`} fill="#8f3e2c" opacity=".14" />}
+          <path class="trim" d={`M-145.4 ${top}H145.4V${top + 3}H-145.4Z`} /><g transform={`translate(0 ${top + 5})`}><rect x="-145" y="0" width="290" height="9" fill="url(#bz-band)" /></g>
+          {/* flat columns between the houses, lit from the left */}
+          <path d={`M-145.4 ${top + 16}H-135V372H-145.4ZM135 ${top + 16}H145.4V372H135Z`} fill="#e9b7a4" /><path d={`M-135 ${top + 16}H-131V372H-135ZM142.4 ${top + 16}H145.4V372H142.4Z`} fill="#8f3e2c" opacity=".16" />
+          {high
+            ? <><use href="#bz-balcony" x="-36" y="34" width="72" height="75.6" />{[-110, -74, 74, 110].map((x) => <g transform={`translate(${x} 58)`}><path d={jharokha} transform="scale(.74 .74)" fill="#d08d77" stroke="#fbeade" stroke-width="1.2" /><use href="#bz-sprig" x="-8" y="10" width="16" height="16" /></g>)}</>
+            : [-86, 0, 86].map((x) => <use href="#bz-win" x={x - 17} y="57" width="34" height="52.2" />)}
+          {/* stone eave and the shade it throws */}
+          <path d="M-145.4 118H145.4V128H-145.4Z" fill="#7c3425" opacity=".17" /><path d="M-145.4 107H145.4V113H-145.4Z" fill="#ebb9a6" /><path class="trim" d="M-145.4 113H145.4V118H-145.4Z" />
+          <rect x="-119" y="133" width="242" height="29" rx="1.5" fill="#7c3425" opacity=".2" /><rect class="board" x="-122" y="129" width="244" height="29" rx="1.5" /><rect class="board-line" x="-119" y="132" width="238" height="23" rx=".5" />
+          <text class="name" x="0" y="151" text-anchor="middle">{shop.sign}</text>
+          <use href="#bz-sprig" x="-127" y="176" width="22" height="22" /><use href="#bz-sprig" x="105" y="176" width="22" height="22" />
+          <g clip-path="url(#bz-open)">
+            <rect x="-110" y="166" width="220" height="202" fill="url(#bz-in)" /><path d="M-110 352H110V372H-110Z" fill="#d9a583" /><g transform="translate(0 -59.5) scale(1.16)" set:html={inside[shop.id]} />
+            <g class="shutter"><rect x="-110" y="160" width="220" height="212" fill="url(#bz-slat)" /><rect x="-110" y="362" width="220" height="10" fill="#8f4a38" /><path d="M-9 352H9" stroke="#8f4a38" stroke-width="3" stroke-linecap="round" /></g>
+            <path d={opening} transform="translate(7 9)" fill="none" stroke="#5a2015" stroke-width="20" opacity=".2" />
+          </g>
+          <path class="arch" d={opening} />
+          <path class="spill" d="M-108 372H108L132 404H-124Z" fill="url(#bz-spill)" />
+          <g class="garland">{garland.map((f, k) => <circle cx={f.x} cy={f.y} r="2.9" fill={['#f0a52e', '#e2801f', '#f5bd4a'][k % 3]} style={`--k:${Math.abs(k - 25)}`} />)}{[-114, -38, 38, 114].map((x) => <path class="leaf" d={`M${x} 166Q${x - 5} 174 ${x} 184Q${x + 5} 174 ${x} 166Z`} />)}</g>
+          <g transform={`translate(0 ${top - 6}) scale(.58)`}><g class="pin"><ellipse class="ring" cx="0" cy="6" rx="17" ry="5" /><path class="drop" d="M0 5C-5 -7 -17 -11 -17 -24A17 17 0 0 1 17 -24C17 -11 5 -7 0 5Z" /><circle class="drop eye" cx="0" cy="-24" r="6.4" /></g></g>
+          <rect class="hit" x="-145" y="-60" width="290" height="432" /><path class="focus" d={`M-139 ${top + 6}H139V368H-139Z`} />
+        </g>
+      );
+    })}
+    {[[-430, 33, 1], [-212, 33, -1], [214, 33, 1], [404, 33, -1]].map(([x, y, d]) => <use href="#bz-bird" x="-8" y="-14" width="16" height="10" transform={`translate(${x} ${y - 9}) scale(${d} 1)`} />)}
+
+
+    <g aria-hidden="true">
+      {people.map((p, k) => (
+        <g class="person" data-at={p.at} style={`transform:translateX(${p.at}px)`}><g class="face-to"><g transform={`translate(0 ${391 + (k % 3) * 4}) scale(${p.k * .92})`}>
+          <ellipse cx="6" cy="1" rx="19" ry="3" fill="#7c3425" fill-opacity=".2" />
+          {p.sari
+            ? <><path class="leg a" d="M-3 -16V-2L2 -1" stroke={p.skin} /><path class="leg b" d="M4 -16V-2L9 -1" stroke={p.skin} />
+                <path d="M-1 -83H4V-72H-1Z" fill={p.skin} /><path d="M-7 -73Q0 -78 7 -73Q10 -62 7 -50Q14 -30 14 -7Q2 -3 -11 -6Q-12 -32 -7 -50Q-10 -62 -7 -73Z" fill={p.sari} /><path d="M2 -48Q9 -28 9 -5L14 -7Q14 -30 7 -50ZM-2 -46Q-1 -24 -3 -5L1 -5Q3 -26 1 -46Z" fill="#2b1712" opacity=".13" />
+                <path d="M6 -71Q12 -62 11 -53L17 -47" fill="none" stroke={p.skin} stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M-6 -74Q0 -78 5 -75Q9 -60 -5 -48Q-9 -30 -15 -16L-21 -20Q-14 -40 -9 -54Q-10 -66 -6 -74Z" fill={p.drape} />
+                <path d="M-4 -90C-4 -97 7 -98 7 -90L9 -86.500L7 -85.500C7 -81 4 -80 1 -80.500C-3 -82 -4 -86 -4 -90Z" fill={p.skin} /><path d="M7 -91C2 -92 0 -89 -.5 -84C-3 -82 -6 -84 -6 -89C-6 -98 6 -99 7 -91Z" fill="#2f1b16" /><circle cx="-8" cy="-85" r="4.3" fill="#2f1b16" /></>
+            : <><path class="leg a" d="M-3 -36L-4 -3L2 -1.500" stroke={p.leg} /><path class="leg b" d="M4 -36V-3L10 -1.500" stroke={p.leg} />
+                <path d="M-1 -83H4V-72H-1Z" fill={p.skin} /><path d="M-9 -72Q0 -78 9 -72Q11 -56 12 -30Q0 -26 -11 -30Q-11 -56 -9 -72Z" fill={p.top} /><path d="M3 -52Q6 -40 5 -28L12 -30Q11 -56 9 -72Q5 -62 3 -52Z" fill="#2b1712" opacity=".1" />
+                <path d="M-2 -69Q-3 -58 0 -51L7 -45" fill="none" stroke={p.top} stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M-2 -69Q-3 -58 0 -51L7 -45" fill="none" stroke="#2b1712" stroke-opacity=".12" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="9" cy="-43.500" r="2.500" fill={p.skin} />
+                <path d="M-4 -90C-4 -97 7 -98 7 -90L9 -86.500L7 -85.500C7 -81 4 -80 1 -80.500C-3 -82 -4 -86 -4 -90Z" fill={p.skin} />{p.wrap ? <><path d="M-7 -89Q-9 -101 2 -102Q11 -101 9 -91Q2 -93 -7 -89Z" fill={p.wrap} /><path d="M-5 -91Q2 -98 9 -94M-6 -94Q0 -101 7 -99" fill="none" stroke="#fff" stroke-opacity=".3" /><path d="M-6 -90Q-11 -82 -9 -72" fill="none" stroke={p.wrap} stroke-width="3.6" stroke-linecap="round" /></> : <path d="M7.500 -91C3 -92 0 -91 -1 -87L-3 -84C-6 -87 -6 -91 -5 -94C-2 -99 8 -98 7.500 -91Z" fill="#2f1b16" />}</>}
+        </g></g></g>
+      ))}
+    </g>
+    <g class="auto" aria-hidden="true" transform="translate(-436 447) scale(.9)">
+      <ellipse cx="4" cy="1" rx="76" ry="5" fill="#7c3425" opacity=".2" />
+      <path d="M-60 -16V-44H-6V-22H16L24 -44H46Q60 -42 64 -24L66 -14H50A14 14 0 0 0 24 -12H-20A15 15 0 0 0 -50 -14Z" fill="#4f7a55" /><path d="M-60 -16V-24H66V-14H50A14 14 0 0 0 24 -12H-20A15 15 0 0 0 -50 -14Z" fill="#3e6546" />
+      <path d="M-56 -46V-82M-6 -44V-84M46 -46L30 -84" stroke="#33251f" stroke-width="3" /><path d="M-62 -44Q-62 -84 -44 -90Q-8 -95 24 -90Q34 -87 37 -76L-8 -78Q-50 -80 -54 -44Z" fill="#e6b04a" /><path d="M-62 -44Q-62 -60 -59 -70L-52 -66Q-55 -56 -54 -44Z" fill="#c98f30" /><path d="M35 -76L48 -46H24L20 -76Z" fill="#e9eef0" opacity=".75" />
+      <path d="M-46 -26V-52Q-46 -56 -41 -56H-36L-32 -34H-10V-26Z" fill="#6e3527" /><path d="M-8 -30H7V-22H-8Z" fill="#6e3527" /><path d="M-1 -33H11V-23H15" fill="none" stroke="#5d4a3f" stroke-width="6" stroke-linejoin="round" /><path d="M-8 -30Q-10 -50 -6 -56Q0 -60 5 -56Q8 -46 6 -30Z" fill="#c2a06b" /><path d="M-2 -61H3V-55H-2Z" fill="#8f5a41" /><circle cx="1.5" cy="-66" r="6" fill="#8f5a41" /><path d="M-5 -64Q-6 -73 2 -73Q7 -73 7.5 -68Q2 -69 0 -66Q-1 -62 -3 -61Q-5 -62 -5 -64Z" fill="#2f1b16" />
+      <path d="M20 -44L10 -52" stroke="#33251f" stroke-width="2.4" stroke-linecap="round" /><path d="M0 -53L4 -45" stroke="#b08e5a" stroke-width="5" stroke-linecap="round" /><path d="M4 -45L11 -51" stroke="#8f5a41" stroke-width="3.6" stroke-linecap="round" /><circle cx="60" cy="-33" r="4" fill="#fdf1d2" stroke="#33251f" stroke-width="1" />
+      {[-35, 37].map((x) => <><circle cx={x} cy="-10" r="11" fill="#33251f" /><circle cx={x} cy="-10" r="4.4" fill="#c9bbb3" /></>)}
+    </g>
+  </svg>
+  <label class="rename"><span>Put your name on the sign</span><input type="text" maxlength="22" placeholder="Type your business name" autocomplete="organization" /></label>
+</div>
+
+<style>
+  /* The five shops always span the full width; phones get them larger and slide along.
+     424 of the drawing's 570 units need clear space: only the domes and the empty sky rise above that. */
+  .street { --w: 100vw; --strip: 12px; position: relative; z-index: 0; flex: none; height: calc(var(--w) * 424 / 1450 + var(--strip)); overflow-x: clip; overflow-y: visible; touch-action: pan-y; background: linear-gradient(transparent calc(100% - var(--strip) - 60px), #f1e2d9 calc(100% - var(--strip) - 20px)); }
+  svg { position: absolute; left: 50%; bottom: var(--strip); width: var(--w); height: auto; max-width: none; transform: translateX(calc(-50% + var(--pan, 0px))); transition: transform .9s var(--ease); user-select: none; }
+  /* The modelled street sits exactly under the drawing, which keeps the clicks and focus rings */
+  .street :global(.scene) { position: absolute; left: 50%; bottom: var(--strip); width: var(--w); height: auto; aspect-ratio: 1450 / 570; transform: translateX(calc(-50% + var(--pan, 0px))); transition: transform .9s var(--ease), opacity .5s; opacity: 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 95%, transparent); mask-image: linear-gradient(#000 95%, transparent); }
+  .street:global(.is3d) :global(.scene) { opacity: 1; }
+  .street:global(.is3d) svg > :global(:not(.bay)), .street:global(.is3d) .bay > :global(:not(.hit):not(.focus)) { visibility: hidden; transition: visibility 0s .4s; }
+  .bay { --glass: #6f3024; } .bay.on { --glass: #ffd48a; }
+  .trim { fill: #fbeade; }
+  .arch { fill: none; stroke: #fbeade; stroke-width: 3; }
+  .shutter { transition: transform .5s var(--ease); }
+  .board { fill: #f2dccf; transition: fill .5s; } .board-line { fill: none; stroke: #a84c38; stroke-opacity: .28; stroke-width: .8; }
+  .name { font: 600 20px var(--sans); fill: #74382a; letter-spacing: .02em; }
+  .on .board { fill: #fffdf9; } .on .name { fill: var(--ink); }
+  .spill { opacity: 0; transition: opacity .8s; } .on .spill { opacity: 1; transition-delay: .4s; }
+  .leaf { fill: #5d7f4e; opacity: 0; transition: opacity .3s; } .on .leaf { opacity: 1; transition-delay: .9s; }
+  .shop { cursor: pointer; outline: 0; } .hit { fill: transparent; }
+  .focus { fill: none; stroke: none; } .shop:focus-visible .focus { stroke: #fff; stroke-width: 5; }
+  @media (hover: hover) { .shop:not(.on):hover .shutter { transform: translateY(-34px); } .shop:hover .board { fill: #fff; } }
+  .shop.on .shutter { transform: translateY(-216px); transition: transform 1.1s cubic-bezier(.6, 0, .2, 1); }
+  .garland circle { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .2s, opacity .2s; }
+  .on .garland circle { opacity: 1; transform: none; transition: transform .5s cubic-bezier(.3, 1.7, .5, 1) calc(.5s + var(--k) * 28ms), opacity .2s calc(.5s + var(--k) * 28ms); }
+  .drop { fill: var(--geru); opacity: 0; transform: translateY(-40px); transition: transform .25s, opacity .2s; } .eye { fill: #fff; }
+  .on .drop { opacity: 1; transform: none; transition: transform .6s cubic-bezier(.4, 1.6, .5, 1) .55s, opacity .15s .55s; }
+  .ring { fill: var(--geru); opacity: 0; transform-origin: 0 6px; } .on .ring { animation: ring 2.4s 1s ease-out infinite; }
+  @keyframes ring { from { opacity: .45; transform: scale(.3); } to { opacity: 0; transform: scale(1.7); } }
+  .street :global(.steam) { animation: steam 2.6s ease-in-out infinite alternate; }
+  @keyframes steam { from { opacity: .3; transform: translateY(3px); } to { opacity: 1; transform: translateY(-2px); } }
+  .leg { fill: none; stroke-width: 5.4; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 0; }
+  .going .leg { animation: step .36s ease-in-out infinite alternate; } .going .leg.b { animation-direction: alternate-reverse; }
+  @keyframes step { from { transform: rotate(-19deg); } to { transform: rotate(19deg); } }
+  /* same underlined field as the enquiry form */
+  .rename { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; display: flex; align-items: baseline; gap: 14px; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .rename input { width: 236px; height: 44px; padding: 0; border: 0; border-bottom: 1px solid #c9a596; border-radius: 0; background: none; color: var(--geru); font: 500 17px var(--sans); transition: border-color .2s; }
+  .rename input::placeholder { color: #7a645b; opacity: 1; } .rename input:hover { border-color: var(--geru); } .rename input:focus { outline: 0; border-color: var(--geru); box-shadow: 0 1px 0 var(--geru); }
+  @media (max-width: 900px) { .auto { display: none; } }
+  @media (max-width: 760px) {
+    .street { --w: max(870px, 100vw); --strip: 36px; }
+    .rename { bottom: 8px; } .rename span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .rename input { width: min(300px, 100vw - 48px); text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ring { display: none; } }
+</style>

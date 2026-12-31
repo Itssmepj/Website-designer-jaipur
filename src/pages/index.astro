@@ -1,0 +1,295 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import { Image } from 'astro:assets';
+import ServiceArt from '../components/ServiceArt.astro';
+import shopPhoto from '../assets/craving.png';
+import officePhoto from '../assets/aviskcon.png';
+import storePhoto from '../assets/mudra.png';
+import callPhone from '../assets/balloon-phone.png';
+import chatPhone from '../assets/aviskcon-phone.png';
+import Work from '../components/Work.astro';
+import Process from '../components/Process.astro';
+import Closing from '../components/Closing.astro';
+import Heritage from '../components/Heritage.astro';
+import Faq from '../components/Faq.astro';
+import { services, faqs } from '../data/services';
+
+// The studio's WhatsApp number
+const quote = 'https://wa.me/918000332942?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20a%20website';
+const site = 'https://websitedesignerjaipur.com';
+const span: Record<string, string> = { 'web-development': 'w2', 'video-editing': 'w2', 'social-media': 'w2' };
+
+const asks: Record<string, string> = { 'web-development': 'Ask about a website', seo: 'Ask about SEO', 'google-business-profile': 'Ask about your profile', 'video-editing': 'Ask about video', 'social-media': 'Ask about social media', 'graphic-design': 'Ask about design' };
+
+const who = [
+  { title: 'Shops, cafés & restaurants', body: 'A site with your menu or products, timings and location, a Google Maps listing that stays current, and reels that bring people through the door.', art: shopPhoto },
+  { title: 'Clinics, salons & professionals', body: 'A calm, trustworthy site with your services and an easy way to book, plus a profile that shows up when people nearby search for what you do.', art: officePhoto },
+  { title: 'Startups & online stores', body: 'Landing pages and e-commerce stores built to convert, with the SEO, creatives and social content to bring in traffic from day one.', art: storePhoto },
+];
+
+const included = [
+  ['Design', 'Made for your brand, not a reused template'],
+  ['Devices', 'Works on phones, tablets and desktops'],
+  ['Search', 'On-page SEO, sitemap and Search Console setup'],
+  ['Speed', 'Compressed images and clean, light code'],
+  ['Enquiries', 'Contact form, click-to-call and WhatsApp button'],
+  ['Ownership', 'Your domain, your files and your logins'],
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${site}/#business`,
+    name: 'Website Designers Jaipur', url: site,
+    description: 'Website design and development, SEO, Google Business Profile, video editing, graphic design and social media marketing for businesses in Jaipur.',
+    areaServed: [{ '@type': 'City', name: 'Jaipur' }, { '@type': 'State', name: 'Rajasthan' }, { '@type': 'Country', name: 'India' }],
+    address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog', name: 'Services',
+      itemListElement: services.map((s) => ({
+        '@type': 'OfferCatalog', name: s.title,
+        itemListElement: s.items.map((it) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: it, areaServed: 'Jaipur' } })),
+      })),
+    },
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, name: 'Website Designers Jaipur', url: site, inLanguage: 'en-IN' },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base
+  title="Website Designers in Jaipur | Web Design, SEO & Digital Marketing"
+  description="Website Designers Jaipur builds fast, SEO-ready websites for local businesses, with SEO, Google Business Profile, video editing, graphic design and social media marketing. Get a free quote."
+  schema={schema}
+>
+  <Header />
+  <main id="main">
+    <Hero />
+
+    <!-- services -->
+    <section class="sec her" id="services" aria-labelledby="svc-title">
+      <div class="wrap">
+        <div class="head rv">
+          <div><h2 id="svc-title" class="h2">Everything your business needs <em class="acc">online</em></h2></div>
+          <p class="lede">Six services, one team. Your website, search, maps listing, videos, designs and social pages all look and sound like the same brand.</p>
+        </div>
+        <div class="bento">
+          {services.map((s) => (
+            <article class={`svc rv ${span[s.id] ?? ''}`} id={s.id}>
+              <ServiceArt id={s.id} />
+              <div class="svc-txt"><h3>{s.title}</h3><p>{s.blurb}</p></div>
+              <div class="svc-end"><ul>{s.items.map((it) => <li>{it}</li>)}</ul><a class="link" href="#contact" data-need={s.id}>{asks[s.id]} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+            </article>
+          ))}
+        </div>
+        <div class="more rv"><button type="button" class="calm" data-motion-toggle>Pause animations</button><a class="btn btn-line" href="#contact">Not sure what you need? Ask us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+    </section>
+
+    <!-- work -->
+    <section class="sec her" id="work" aria-labelledby="work-title">
+      <Work />
+    </section>
+
+    <!-- who -->
+    <section class="sec her" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="head mid rv">
+          <div><h2 id="who-title" class="h2">Built for businesses that <em class="acc">serve</em> Jaipur</h2></div>
+          <p class="lede">Whether customers walk in, call to book or order online, we build around how they find and choose you.</p>
+        </div>
+        <div class="who">
+          {who.map((w) => (
+            <article class="who-card rv">
+              <Image src={w.art} alt="" class="mini" width={620} quality={84} loading="lazy" />
+              <h3>{w.title}</h3>
+              <p>{w.body}</p>
+              <a class="link" href="#contact">Talk to us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- process -->
+    <section class="sec her" id="process" aria-labelledby="proc-title">
+      <Heritage kind="kites" />
+      <div class="wrap">
+        <Process />
+      </div>
+    </section>
+
+    <!-- trust -->
+    <section class="sec her" id="why" aria-labelledby="why-title">
+      <div class="wrap why">
+        <div class="why-l rv"><h2 id="why-title" class="h2">A website is only good if it brings <em class="acc">business</em></h2><p class="lede">We are a Jaipur team that designs, builds and markets, so the site we build is one we can actually help you grow.</p>
+          <figure class="taps"><div><Image src={callPhone} alt="Balloon Decor Wala website on a phone, with a call button" width={360} quality={86} loading="lazy" /><i style="--x: 87.800%; --y: 94.800%"></i></div><div><Image src={chatPhone} alt="Aviskcon website on a phone, with a WhatsApp button" width={360} quality={86} loading="lazy" /><i style="--x: 86.800%; --y: 93.500%"></i></div><figcaption>One tap to call, <br />one tap to WhatsApp</figcaption></figure></div>
+        <div class="reasons">
+          <div class="rv"><h3>One team for everything</h3><p>Website, SEO, Google Maps, video, design and social media from one place. No passing you between agencies.</p></div>
+          <div class="rv"><h3>Built to be found</h3><p>Search is planned from the first page we write: the words people use, fast loading and clean structure Google can read.</p></div>
+          <div class="rv"><h3>Yours to keep</h3><p>You own your domain, website and accounts. Clear pricing up front, and no lock-in if you ever move on.</p></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="incl rv">
+          <h3>Included with every website</h3>
+          <dl>{included.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}</dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- faq -->
+    <section class="sec her" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq her">
+        <div class="rv"><h2 id="faq-title" class="h2">Questions, <em class="acc">answered</em></h2><p class="lede faq-l">Something else on your mind? <a href={quote}>Ask us on WhatsApp</a>.</p></div>
+        <Faq />
+      </div>
+    </section>
+
+    <Closing quote={quote} />
+  </main>
+
+  <footer class="ft her">
+    <Heritage kind="border" />
+    <div class="wrap">
+      <div class="ft-top">
+        <div class="ft-brand"><p class="ft-logo">Website Designers <em>Jaipur</em></p><p>Web design, SEO and digital marketing studio in Jaipur, Rajasthan.</p></div>
+        <nav aria-label="Services"><h3>Services</h3><ul>{services.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ul></nav>
+        <nav aria-label="Company"><h3>Company</h3><ul><li><a href="#work">Our work</a></li><li><a href="#who">Who it's for</a></li><li><a href="#process">Process</a></li><li><a href="#why">Why us</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+        <div><h3>Contact</h3><ul><li><a href="#contact">Get a quote</a></li><li><a href={quote}>WhatsApp us</a></li><li><a href="tel:+918000332942" aria-label="Call +91 80003 32942" style="white-space:nowrap">+91 80003 32942</a></li></ul></div>
+      </div>
+      <p class="copy">&copy; {new Date().getFullYear()} Website Designers Jaipur. All rights reserved.</p>
+    </div>
+    <div class="mark-wrap" aria-hidden="true"><p class="wordmark">{['Website', 'Designers', 'Jaipur'].map((w, k) => <span class:list={['w', { it: k === 2 }]}>{[...w].map((c, i) => <i style={`--i:${[0, 7, 16][k] + i}`}>{c}</i>)}</span>)}</p></div>
+  </footer>
+</Base>
+
+<style>
+  .sec { padding: clamp(80px, 11vw, 140px) 0 0; }
+  .her { position: relative; isolation: isolate; }  #work { overflow-x: clip; }
+  .head .h2 { max-width: 22ch; } .head { display: grid; grid-template-columns: 1.9fr 1fr; gap: 24px 60px; align-items: end; margin-bottom: 48px; }
+  .head .lede { justify-self: end; }
+  .head.mid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; } .head.mid .lede { justify-self: center; max-width: 52ch; }
+
+  /* services bento */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  /* art, text and list share rows across the grid, so headings line up between cards */
+  .svc { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; border-radius: 20px; background: #fdf1eb; overflow: hidden; transition: opacity .9s var(--ease), transform .9s var(--ease), background .4s; }
+  .svc.w2 { grid-column: span 2; }
+  .svc:hover { background: #fbe6dd; }
+  .svc :global(.art) { aspect-ratio: 370 / 320; }
+  .svc.w2 :global(.art) { aspect-ratio: auto; } .svc-end { display: flex; flex-direction: column; justify-content: space-between; margin: 0 26px; padding-bottom: 14px; }
+  .svc-txt { padding: 20px 26px 22px; }
+  .svc h3, .who-card h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; font-weight: 600; }
+  .svc p { margin-top: 6px; color: #5f5753; font-size: 16px; max-width: 48ch; }
+  .svc ul { list-style: none; padding: 14px 0 10px; border-top: 1px solid #f1d8cd; display: grid; align-content: start; gap: 3px 24px; font-size: 14.5px; line-height: 1.5; color: #3b3532; }
+  .svc.w2 ul { grid-template-columns: 1fr 1fr; }
+  .calm { padding: 11px 0; font: 500 14px var(--sans); color: var(--grey); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .calm:hover { color: var(--geru); } .calm:focus-visible { outline: 2px solid var(--wall); outline-offset: 3px; }
+  .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 28px; }
+
+  /* who */
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .who-card { display: flex; flex-direction: column; min-width: 0; padding: 14px 14px 14px; border-radius: 20px; border: 1px solid var(--line); background: #fff; transition: opacity .9s var(--ease), transform .9s var(--ease), box-shadow .4s var(--ease), border-color .3s; }
+  .who-card:hover { border-color: #e8cfc4; box-shadow: 0 30px 60px -36px rgba(92,34,22,.3); }
+  .who-card h3, .who-card p, .who-card .link { margin-inline: 10px; }
+  .who-card h3 { margin-top: 22px; }
+  .who-card p { margin-top: 8px; color: var(--grey); font-size: 15.5px; flex: 1; }
+  .link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--geru); }
+  .link:hover { text-decoration: underline; text-underline-offset: 4px; } .link svg { width: 14px; height: 14px; transition: transform .25s var(--ease); } .who-card:hover .link svg, .link:hover svg { transform: translateX(4px); }
+  .who-card :global(.mini) { width: 100%; height: auto; aspect-ratio: 370 / 240; object-fit: cover; object-position: top; border-radius: 10px; background: #f7efea; }
+
+  /* why */
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 8vw, 120px); align-items: start; }
+  .why-l .lede { margin-top: 20px; }
+  /* Two phones come in from the top edge, so what shows is the part with the enquiry button */
+  .taps { position: relative; display: flex; align-items: flex-end; gap: 18px; height: 264px; margin: 34px 0 0; padding: 0 24px 24px; border-radius: 20px; background: var(--rose); overflow: hidden; }
+  .taps div { position: relative; flex: 0 0 158px; padding: 5px; border-radius: 22px; background: #221815; box-shadow: 0 20px 34px -18px rgba(60,24,14,.6); } .taps :global(img) { display: block; width: 100%; height: auto; border-radius: 17px; }
+  .taps div:first-child { translate: 0 -16px; }
+  .taps i { position: absolute; left: var(--x); top: var(--y); width: 30px; height: 30px; margin: -15px; border: 2px solid var(--geru); border-radius: 50%; animation: tap 2.4s ease-out infinite; } .taps div + div i { animation-delay: 1.2s; }
+  @keyframes tap { from { transform: scale(.7); opacity: 1; } 70%, to { transform: scale(2); opacity: 0; } }
+  .taps figcaption { font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -.02em; color: var(--deep); }
+  @media (max-width: 1080px) { .taps figcaption { font-size: 15px; } .taps div { flex-basis: 128px; } }
+  @media (max-width: 640px) { .taps { height: 270px; padding: 0 18px 60px; gap: 14px; justify-content: center; } .taps div { flex: 0 1 140px; } .taps figcaption { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; } .taps figcaption br { display: none; } }
+  .reasons > div { padding: 26px 0 30px; border-top: 1px solid #ead9d1; } .reasons > div:first-child { border-top: 0; padding-top: 8px; }
+  .reasons h3 { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
+  .reasons p { margin-top: 8px; color: var(--grey); max-width: 46ch; }
+  .incl { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--geru); display: grid; grid-template-columns: 1fr 2fr; gap: 24px 40px; }
+  .incl h3 { max-width: 12ch; font-size: 28px; line-height: 1.15; letter-spacing: -.03em; font-weight: 600; }
+  .incl dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
+    .incl dt { font-weight: 600; color: var(--geru); font-size: 17px; } .incl dd { color: #5f5753; font-size: 16px; line-height: 1.5; }
+
+  /* faq */
+  .faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px 80px; align-items: start; }
+  .faq .kicker { margin-bottom: 12px; } .faq-l { margin-top: 18px; } .faq-l a { color: var(--geru); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* footer */
+  .ft { position: relative; border-top: 1px solid rgba(255,255,255,.2); background: var(--deep); color: rgba(255,255,255,.84); padding-top: 104px; overflow: hidden; }
+  .ft-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+  .ft-logo { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -.02em; } .ft-logo em { font-family: var(--serif); font-weight: 600; }
+  .ft-brand p:nth-child(2) { margin-top: 10px; font-size: 15px; max-width: 30ch; }
+  .ft h3 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.8); margin-bottom: 14px; }
+  .ft ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0; font-size: 15px; }
+  .ft ul a { display: inline-block; padding: 6px 0; transition: color .2s; } .ft ul a:hover { color: #fff; }
+  .copy { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13.5px; color: rgba(255,255,255,.8); }
+  .mark-wrap { overflow: hidden; height: calc(var(--fs, 100px) * 0.92); margin-top: 44px; }
+  .mark-wrap { text-align: center; }
+  .wordmark { display: inline-block; font-size: var(--fs, 100px); line-height: 1; font-weight: 700; letter-spacing: -.055em; color: #eeb29d; white-space: nowrap; }
+  .wordmark .w + .w { margin-left: .2em; } .wordmark .it { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spacing: -.02em; color: #fff3ec; }
+  /* Letters rise out of the bottom edge once, and lift under the pointer */
+  .wordmark i { display: inline-block; font-style: inherit; transition: transform .9s var(--ease) calc(var(--i) * 26ms); }
+  .mark-wrap.wait i { transform: translateY(100%); }
+  @media (hover: hover) { .mark-wrap.done i { transition: transform .45s var(--ease); } .mark-wrap.done i:hover { transform: translateY(-.07em); transition-duration: .12s; } }
+  @media (prefers-reduced-motion: reduce) { .wordmark i { transition: none; } .taps i { animation: none; } }
+
+  @media (max-width: 960px) {
+    .head { grid-template-columns: 1fr; } .head:not(.mid) .lede { justify-self: start; }
+    .bento, .who { grid-template-columns: 1fr 1fr; }
+    .svc.w2 { grid-column: span 2; } .svc.w2 :global(.art) { aspect-ratio: 760 / 320; }
+    .why, .faq { grid-template-columns: 1fr; }
+    .incl { grid-template-columns: 1fr; } .incl h3 { max-width: none; } .incl dl { grid-template-columns: 1fr 1fr; }
+    .ft-top { grid-template-columns: 1fr 1fr; }
+  }
+  /* the last card of an odd row lies on its side */
+  @media (min-width: 641px) and (max-width: 960px) {
+    .svc:last-child { grid-column: span 2; grid-template-columns: 1fr 1fr; } .svc:last-child :global(.art) { grid-row: 1 / 4; }
+    .svc:last-child .svc-txt { grid-column: 2; padding-top: 30px; } .svc:last-child .svc-end { grid-column: 2; }
+    .who-card:last-child { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 14px; } .who-card:last-child :global(.mini) { grid-row: 1 / 4; }
+    .reasons p { max-width: 62ch; }
+  }
+  @media (max-width: 640px) {
+    .bento, .who { grid-template-columns: 1fr; } .svc.w2 { grid-column: auto; } .svc.w2 ul { grid-template-columns: 1fr; } .svc.w2 :global(.art) { aspect-ratio: 440 / 320; }
+    .incl dl { grid-template-columns: 1fr; } .incl dl { gap: 20px; } .ft ul a { padding: 10px 0; }
+    .ft-top { grid-template-columns: 1fr 1fr; } .ft-brand { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  // Reveal on scroll.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+  // Footer wordmark: fit to the container width.
+  const wrap = document.querySelector('.mark-wrap') as HTMLElement;
+  const mark = document.querySelector('.wordmark') as HTMLElement;
+  function fit() {
+    mark.style.setProperty('--fs', '100px'); wrap.style.setProperty('--fs', '100px');
+    const fs = 100 * (wrap.clientWidth - 24) / mark.offsetWidth;
+    mark.style.setProperty('--fs', `${fs}px`); wrap.style.setProperty('--fs', `${fs}px`);
+  }
+  document.fonts.ready.then(fit);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    wrap.classList.add('wait');
+    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); wrap.classList.remove('wait'); setTimeout(() => wrap.classList.add('done'), 1700); }, { threshold: .25 }).observe(wrap);
+  }
+  addEventListener('resize', fit);
+</script>

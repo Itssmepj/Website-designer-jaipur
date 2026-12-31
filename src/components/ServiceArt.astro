@@ -1,0 +1,96 @@
+---
+// Pictures for the service cards. Real photography and real pages from sites we built, set like editorial layouts. No drawn icons.
+import { Image } from 'astro:assets';
+import aviskcon from '../assets/aviskcon.png';
+import craving from '../assets/craving.png';
+import balloon from '../assets/balloon.png';
+import iss from '../assets/iss.png';
+import mudra from '../assets/mudra.png';
+import burger from '../assets/crops/burger.png';
+import hand from '../assets/crops/burger-hand.png';
+import table from '../assets/crops/burger-table.png';
+import map from '../assets/crops/map.png';
+import listing from '../assets/crops/listing.png';
+// Posts from @aviskcon_estates on Instagram
+const posts = import.meta.glob<{ default: ImageMetadata }>('../assets/aviskcon-posts/*.jpg', { eager: true });
+const post = (n: number) => posts[`../assets/aviskcon-posts/${n}.jpg`].default;
+interface Props { id: string }
+const { id } = Astro.props;
+const wall = [[craving, iss], [aviskcon, mudra], [balloon, craving], [mudra, aviskcon]];
+const wave = Array.from({ length: 90 }, (_, k) => 3 + Math.abs(Math.sin(k * .9) * 7 + Math.sin(k * .37) * 8) * (.5 + .5 * Math.sin(k * .12) ** 2));
+---
+<div class={`art sa ${id}`} aria-hidden="true">
+  {id === 'web-development' && (
+    <div class="wall">{wall.map((col, i) => <div class="col" style={`--n:${i}`}>{col.map((s) => <Image src={s} alt="" width={460} quality={78} loading="lazy" />)}</div>)}</div>
+  )}
+  {id === 'seo' && (
+    <><p class="ask">website designer <br />near me<i></i></p>
+    <div class="hit"><p class="from"><svg viewBox="0 0 20 20"><rect width="8.500" height="8.500" rx="2.500" fill="#a84c38"/><rect x="11.500" width="8.500" height="8.500" rx="2.500" fill="#eaa58f"/><rect y="11.500" width="8.500" height="8.500" rx="2.500" fill="#eaa58f"/><rect x="11.500" y="11.500" width="8.500" height="8.500" rx="2.500" fill="#a84c38"/></svg><span>Website Designers Jaipur<small>websitedesignerjaipur.com</small></span></p><p class="ttl">Website Designers in Jaipur | Web Design, SEO &amp; Digital Marketing</p><p class="dsc">Fast, SEO-ready websites for local businesses.</p></div></>
+  )}
+  {id === 'google-business-profile' && (
+    <><Image class="map" src={map} alt="" width={598} quality={85} loading="lazy" /><Image class="listing" src={listing} alt="" width={480} quality={88} loading="lazy" /></>
+  )}
+  {id === 'video-editing' && (
+    <><div class="screens"><div class="wide"><Image src={burger} alt="" width={900} quality={82} loading="lazy" /><b>Fully loaded.</b></div><div class="tall"><Image src={burger} alt="" width={620} quality={80} loading="lazy" /><b>Fully<br />loaded.</b></div></div>
+    <div class="line"><div class="clips">{[[burger, 5], [table, 3], [hand, 4]].map(([src, n]) => <div style={`flex:${n}`}>{Array.from({ length: n as number }, () => <Image src={src as ImageMetadata} alt="" width={120} quality={70} loading="lazy" />)}</div>)}</div><svg viewBox="0 0 450 24" preserveAspectRatio="none"><path d={wave.map((h, k) => `M${k * 5 + 2} ${12 - h / 1.6}V${12 + h / 1.6}`).join('')} /></svg><i class="head"></i></div></>
+  )}
+  {id === 'social-media' && (
+    <div class="reel-row">{[0, 1].map(() => [5, 0, 1, 3, 4, 7].map((n) => <Image src={post(n)} alt="" width={720} quality={84} loading="lazy" />))}</div>
+  )}
+  {id === 'graphic-design' && (
+    <div class="wallposters">{[11, 10, 6, 11].map((n) => <Image src={post(n)} alt="" width={720} quality={86} loading="lazy" />)}</div>
+  )}
+</div>
+
+<style>
+  .sa { position: relative; overflow: hidden; } .sa :global(img) { display: block; }
+  p { margin: 0; }
+
+  .web-development { background: #e9d8ce; }
+  .wall { position: absolute; left: -6%; right: -6%; top: -34%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; transform: rotate(-7deg); }
+  .col { display: grid; gap: 16px; align-content: start; animation: rise 46s linear infinite alternate; } .col:nth-child(even) { animation-direction: alternate-reverse; }
+  .col :global(img) { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 10px 26px -10px rgba(60,24,14,.35); }
+  @keyframes rise { from { transform: translateY(0); } to { transform: translateY(-420px); } }
+
+  .seo { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 2.2vw, 30px); background: #8f3e2c; color: #fff; }
+  .ask { font: italic 500 clamp(1.9rem, 2.9vw, 2.45rem)/1.12 var(--serif); letter-spacing: -.015em; color: #ffe9de; max-width: none; }
+  .ask i { display: inline-block; width: 2px; height: .92em; margin-left: 6px; vertical-align: -.1em; background: #ffb79f; animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+  .hit { padding: 16px 18px 17px; border-radius: 10px; background: #fff; color: #1f1f1f; box-shadow: 0 20px 40px -18px rgba(40,10,4,.6); }
+  .from { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.3; color: #1f1f1f; } .from svg { width: 20px; } .from small { display: block; font-size: 12px; color: #5f6368; }
+  .ttl { margin-top: 9px; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; color: #1a0dab; } .dsc { margin-top: 5px; font-size: 13.5px; line-height: 1.45; color: #4d5156; }
+
+  .map { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 20% 100%; }
+  .listing { position: absolute; right: 18px; bottom: 18px; width: 48%; height: auto; border-radius: 10px; box-shadow: 0 18px 36px -14px rgba(20,24,40,.45), 0 0 0 1px rgba(20,24,40,.06); }
+
+  .video-editing { display: flex; flex-direction: column; background: #191210; }
+  .screens { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 14px; padding: 20px 20px 14px; }
+  .wide, .tall { position: relative; height: 100%; overflow: hidden; border-radius: 4px; } .wide { aspect-ratio: 16 / 9; } .tall { aspect-ratio: 9 / 16; }
+  .wide :global(img), .tall :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: push 9s ease-in-out infinite alternate; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.14); } }
+  .wide b, .tall b { position: absolute; left: 7%; bottom: 7%; font-size: clamp(20px, 2.5vw, 34px); line-height: 1; font-weight: 700; letter-spacing: -.04em; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.5); } .tall b { left: 9%; font-size: clamp(14px, 1.6vw, 21px); }
+  .line { position: relative; padding: 0 20px 16px; } .clips { display: flex; gap: 3px; height: 44px; } .clips > div { display: flex; min-width: 0; overflow: hidden; border-radius: 4px; }
+  .clips :global(img) { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; }
+  .line svg { width: 100%; height: 22px; margin-top: 6px; stroke: #b98a7b; stroke-width: 1.4; }
+  .head { position: absolute; top: -6px; bottom: 12px; left: 20px; right: 20px; animation: play 9s linear infinite alternate; } .head::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.5px; background: #fff; }
+  @keyframes play { from { transform: translateX(8%); } to { transform: translateX(92%); } }
+
+  /* Real posts, whole and readable, moving past like a feed */
+  .social-media { background: #ecd9ce; }
+  .reel-row { position: absolute; top: 22px; bottom: 22px; left: 22px; display: flex; animation: feed 60s linear infinite; }
+  .reel-row :global(img) { height: 100%; width: auto; aspect-ratio: 4 / 5; margin-right: 14px; border-radius: 6px; box-shadow: 0 14px 28px -16px rgba(60,24,14,.5); }
+  @keyframes feed { to { transform: translateX(-50%); } }
+
+  /* One poster at a time in the middle, its neighbours at the edges */
+  .graphic-design { --w: min(62%, 232px); background: linear-gradient(#e4d0c4, #d3b9ab); }
+  .wallposters { position: absolute; top: 50%; left: calc(50% - var(--w) / 2); width: var(--w); display: flex; gap: 20px; translate: 0 -50%; animation: posters 15s cubic-bezier(.7, 0, .2, 1) infinite; }
+  .wallposters :global(img) { flex: 0 0 100%; width: 100%; height: auto; box-shadow: 0 24px 36px -20px rgba(50,18,10,.65), 0 2px 4px rgba(50,18,10,.2); }
+  @keyframes posters { 0%, 24% { transform: none; } 33.3%, 57% { transform: translateX(calc(-100% - 20px)); } 66.6%, 90% { transform: translateX(calc(-200% - 40px)); } 100% { transform: translateX(calc(-300% - 60px)); } }
+
+  @media (max-width: 960px) { .seo { gap: 26px; } .ask { font-size: 2.1rem; } }
+  @media (max-width: 640px) { .wall { grid-template-columns: repeat(3, 1fr); left: -22%; right: -22%; gap: 10px; } .col { gap: 10px; } .col:nth-child(4) { display: none; } .screens { padding: 14px 14px 12px; gap: 10px; } .tall { flex: none; } .wide { flex: 1; aspect-ratio: auto; } }
+  :global(.calm-motion) .sa *, :global(.calm-motion) .sa :global(img) { animation-play-state: paused; }
+</style>
+
+<script>
+  document.querySelector('[data-motion-toggle]')?.addEventListener('click', () => document.documentElement.classList.toggle('calm-motion'));
+</script>

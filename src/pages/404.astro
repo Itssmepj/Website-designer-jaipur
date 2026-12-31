@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+const arch = 'M-15 48V20C-15 15 -12 14 -10 11C-9 8 -6 7 -4 5C-2 4 -1 2 0 -2C1 2 2 4 4 5C6 7 9 8 10 11C12 14 15 15 15 20V48Z';
+---
+<Base title="Page not found | Website Designers Jaipur" description="This page does not exist. Go back to the Website Designers Jaipur home page." noindex>
+  <Header home="/" />
+  <main class="nf" id="main">
+    <div class="wrap">
+      <h1>This page took a <em class="acc">wrong turn</em></h1>
+      <p>It may have moved, or the link was mistyped. These will get you back on track.</p>
+      <div class="acts"><a class="btn white" href="/">Go to the home page</a><a class="btn clear" href="/#services">Services</a><a class="btn clear" href="/#work">Our work</a></div>
+    </div>
+    <svg viewBox="0 0 676 62" aria-hidden="true">{Array.from({ length: 13 }, (_, i) => <path class={i === 8 ? 'lit' : ''} d={arch} transform={`translate(${26 + i * 52} 8)`} />)}</svg>
+  </main>
+</Base>
+<style>
+  .nf { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(150px, 22vh, 240px); background: var(--deep); color: #fff; overflow: hidden; }
+  h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.03; letter-spacing: -.045em; font-weight: 600; max-width: 12ch; }
+  p { margin: 22px 0 30px; max-width: 42ch; color: rgba(255,255,255,.86); font-size: 18px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; } .btn:focus-visible { outline-color: #fff; }
+  .white { background: #fff; color: var(--geru); } .white:hover { background: var(--rose); } .clear { border: 1px solid rgba(255,255,255,.3); } .clear:hover { border-color: #fff; }
+  svg { width: 100%; margin-top: 60px; } path { fill: none; stroke: rgba(255,255,255,.24); vector-effect: non-scaling-stroke; } .lit { fill: #f4c79c; stroke: #f4c79c; }
+</style>

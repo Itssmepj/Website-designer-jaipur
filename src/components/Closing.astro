@@ -1,0 +1,127 @@
+---
+// Closing: the visitor picks what they run and what they need, and the WhatsApp message writes itself.
+// The Hawa Mahal facade lights up with every answer.
+import { services } from '../data/services';
+interface Props { quote: string }
+const { quote } = Astro.props;
+const runs = ['Shop', 'Café', 'Restaurant', 'Clinic', 'Salon', 'Professional practice', 'Online store', 'Something else'];
+
+---
+<section class="close" id="contact" aria-labelledby="close-title">
+  <div class="wrap">
+    <h2 id="close-title">Let's get you found in the <em class="acc">Pink City</em></h2>
+    <p class="intro">Pick what fits. Your message writes itself, and the Hawa Mahal lights up with every answer. We reply with ideas and a fixed quote, with no obligation.</p>
+    <div class="ask">
+      <div class="fields">
+        <fieldset><legend>What do you run?</legend><div class="chips">
+          {runs.map((r) => <label><input type="radio" name="run" value={r} /><span>{r}</span></label>)}
+        </div></fieldset>
+        <fieldset><legend>What do you need?</legend><div class="chips">
+          {services.map((s) => <label><input type="checkbox" name="need" value={s.title} data-id={s.id} /><span>{s.title}</span></label>)}
+        </div></fieldset>
+        <label class="name"><b>Your name</b><input type="text" id="ask-name" autocomplete="given-name" maxlength="40" placeholder="Optional" /></label>
+      </div>
+      <div class="send">
+        <p class="cap">Your message</p>
+        <p class="msg" aria-live="polite">Hi, I'd like a quote for a website.</p>
+        <a class="btn big" href={quote}>Send on WhatsApp <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <p class="note">Opens WhatsApp with this text. You can edit it before sending.</p>
+      </div>
+    </div>
+  </div>
+  <div class="mahal" aria-hidden="true"><img src="/scenes/mahal.webp" alt="" width="2880" height="810" loading="lazy" decoding="async" /></div>
+</section>
+
+<style>
+  .close { position: relative; margin-top: clamp(90px, 12vw, 160px); padding-top: clamp(80px, 9vw, 130px); background: var(--deep); color: #fff; overflow: hidden; }
+  h2 { max-width: 14ch; margin-inline: auto; text-align: center; font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
+  .intro { text-wrap: balance; max-width: 46ch; margin: 24px auto 0; text-align: center; color: rgba(255,255,255,.86); font-size: clamp(16px, 1.4vw, 19px); }
+  .ask { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 6vw, 88px); margin-top: clamp(44px, 5vw, 68px); align-items: start; }
+  .fields { display: grid; gap: 30px; }
+  fieldset { border: 0; padding: 0; min-width: 0; } legend, .name b { padding: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chips label { position: relative; cursor: pointer; }
+  .chips input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .chips span { display: flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.42); font-size: 15.5px; font-weight: 500; transition: background .25s, color .25s, border-color .25s; }
+  .chips label:hover span { border-color: #fff; }
+  .chips input:checked + span { background: #fff; border-color: #fff; color: var(--geru); }
+  .chips input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+  .name { display: block; max-width: 360px; }
+  .name input { width: 100%; height: 46px; margin-top: 6px; padding: 0; font: 500 17px var(--sans); color: #fff; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.5); border-radius: 0; }
+  .name input::placeholder { color: rgba(255,255,255,.82); } .name input:focus { outline: 0; border-color: #fff; box-shadow: 0 1px 0 #fff; }
+  .cap { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .msg { min-height: 118px; margin-top: 14px; padding: 18px 20px; border-radius: 20px 20px 5px 20px; background: #d9fdd3; color: var(--ink); font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+  .big { width: 100%; justify-content: center; margin-top: 14px; height: 54px; font-size: 16.5px; background: #fff; color: var(--geru); } .big:hover { background: var(--rose); }
+  .note { margin-top: 12px; font-size: 14.5px; color: rgba(255,255,255,.82); }
+  .btn:focus-visible { outline-color: #fff; }
+  /* The frame is always 450 model units tall; wider screens simply see more of the palace. */
+  .mahal { position: relative; height: min(37.5vw, 540px); margin-top: clamp(40px, 5vw, 72px); overflow: hidden; }
+  .mahal img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+  .mahal :global(.scene) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mahal:global(.is3d) img { visibility: hidden; }
+  /* On large screens the crown stays in view while the form is filled in, so the lights are seen */
+  @media (min-width: 961px) { .close { padding-top: 104px; scroll-margin-top: -96px; } h2 { max-width: none; font-size: clamp(3.2rem, 5vw, 4.4rem); white-space: nowrap; } .intro { max-width: 66ch; margin-top: 16px; } .ask { margin-top: 44px; } .fields { gap: 24px; } .chips { margin-top: 12px; } .mahal { margin-top: 20px; } }
+  @media (max-width: 860px) { .ask { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .mahal { height: 300px; } .chips span { padding: 0 15px; font-size: 15px; } }
+</style>
+
+<script>
+  import { near } from '../lib/near';
+  import { FRAME, windows } from '../data/mahal';
+  const root = document.querySelector<HTMLElement>('.close')!;
+  const palace = root.querySelector<HTMLElement>('.mahal')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Which windows are lit. The model in src/lib/heritage3d.ts reads this and does the drawing.
+  const state = { lit: windows.map((w) => w.lit), warm: 0, near: false, nx: 0, ny: 0 };
+  const own = windows.flatMap((w, i) => (w.far ? [] : [i]));
+  const split = () => [own.filter((i) => state.lit[i]), own.filter((i) => !state.lit[i])];
+  const start = split()[0].length;
+  let goal = start, redraw = () => {};
+  const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+  const flip = (i: number) => { state.lit[i] = !state.lit[i]; };
+
+  // Move toward the goal a few windows at a time, so light spreads instead of snapping on
+  let busy = 0;
+  function spread() {
+    clearTimeout(busy);
+    const gap = goal - split()[0].length;
+    if (!gap) return;
+    for (let i = 0; i < (still ? Math.abs(gap) : Math.min(3, Math.abs(gap))); i++) { const [on, off] = split(); flip(pick(gap > 0 ? off : on)); }
+    redraw(); busy = window.setTimeout(spread, 70);
+  }
+
+  // The message
+  const msg = root.querySelector('.msg')!, send = root.querySelector<HTMLAnchorElement>('.big')!, name = root.querySelector<HTMLInputElement>('#ask-name')!;
+  const number = new URL(send.href).pathname;
+  const needs = [...root.querySelectorAll<HTMLInputElement>('[name=need]')];
+  const places: Record<string, string> = { 'Something else': 'a business', 'Online store': 'an online store' };
+  const words: Record<string, string> = { 'web-development': 'a website', seo: 'SEO', 'google-business-profile': 'my Google Business Profile', 'video-editing': 'video editing', 'social-media': 'social media marketing', 'graphic-design': 'graphic design' };
+  const list = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+  function write() {
+    const run = root.querySelector<HTMLInputElement>('[name=run]:checked')?.value, want = needs.filter((n) => n.checked).map((n) => words[n.dataset.id!]), who = name.value.trim();
+    const text = `Hi${who ? `, I'm ${who}` : ''}${run ? `${who ? ' and' : ','} I run ${places[run] ?? `a ${run[0].toLowerCase()}${run.slice(1)}`}` : ''}${who || run ? '. I' : ', I'}'d like a quote for ${want.length ? list(want) : 'a website'}.`;
+    msg.textContent = text;
+    send.href = `https://wa.me${number}?text=${encodeURIComponent(text)}`;
+    const done = Math.min(1, (run ? .22 : 0) + want.length * .16 + (who ? .14 : 0));
+    goal = Math.round(start + (own.length - start) * done);
+    state.warm = done; redraw();
+    spread();
+  }
+  root.querySelector('.fields')!.addEventListener('input', write);
+  write();
+  // "Ask about SEO" links elsewhere on the page arrive with that service already chosen
+  document.querySelectorAll<HTMLElement>('[data-need]').forEach((a) => a.addEventListener('click', () => { needs.find((n) => n.dataset.id === a.dataset.need)!.checked = true; write(); }));
+
+  if (!still) {
+    let seen = false;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(palace);
+    setInterval(() => { // one light goes out as another comes on
+      const [on, off] = split();
+      if (!seen || document.hidden || on.length !== goal || !off.length) return;
+      flip(pick(on)); flip(pick(off));
+    }, 900);
+    palace.addEventListener('pointermove', (e) => { const r = palace.getBoundingClientRect(), k = FRAME / r.height; state.near = true; state.nx = (e.clientX - r.left - r.width / 2) * k; state.ny = (r.bottom - e.clientY) * k; });
+    palace.addEventListener('pointerleave', () => { state.near = false; });
+  }
+  near(palace, () => import('../lib/heritage3d').then((m) => { redraw = m.mahal(palace, state); }));
+</script>

@@ -1,0 +1,151 @@
+---
+import Bazaar from './Bazaar.astro';
+import { shops, START } from '../data/shops';
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-in wrap">
+    <h1 id="hero-title">
+      Website designers in Jaipur,
+      <span class="line"><em class="acc">helping <button type="button" class="word" aria-label={shops[START].word}><span class="roll">{[...shops[START].word].map((c, i) => <i style={`--i:${i}`}>{c}</i>)}</span><svg class="brush" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8C40 3 74 3 102 6S166 9 197 4" /></svg></button></em> <em class="acc">get found</em></span>
+    </h1>
+    <p class="sub">We build fast websites for businesses from Johari Bazaar to Vaishali Nagar, then run the SEO, Google Maps, video and social media that keep customers coming.</p>
+    <div class="acts">
+      <a class="btn btn-fill" href="#contact">Get a free quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn-line" href="#services">Explore services</a>
+    </div>
+  </div>
+
+  <Bazaar />
+</section>
+
+<style>
+  /* Heading, buttons, street and name field share one screen: the street spans the full width and the text sits in what is left */
+  /* --air is the open sky between the buttons and the rooftops */
+  .hero { --air: clamp(90px, 13.5svh, 136px); position: relative; display: flex; flex-direction: column; min-height: min(100svh, 1000px); padding: clamp(88px, 11.6svh, 142px) 0 0; background: linear-gradient(#fff8f4, #fdeee6 62%); }
+  .hero-in { position: relative; z-index: 1; margin-block: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  h1 { font-size: clamp(2.25rem, min(5.4vw, 6.3svh), 4.4rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 600; max-width: 22ch; text-wrap: balance; }
+  .line { display: block; margin-top: .06em; white-space: nowrap; }
+  /* The word is a control: tap it and the next shop in the street opens */
+  .word { position: relative; padding: 0; font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .roll { display: inline-block; transition: width .22s var(--ease); }
+  .roll i { display: inline-block; font-style: inherit; transition: transform .3s var(--ease); }
+  .roll.in i { animation: rollin .55s var(--ease) calc(var(--i) * 32ms) both; }
+  .roll.out i { animation: rollout .2s ease-in calc(var(--i) * 12ms) both; }
+  @keyframes rollin { from { opacity: 0; transform: translateY(.5em) rotate(7deg); } }
+  @keyframes rollout { to { opacity: 0; transform: translateY(-.4em); } }
+  .brush { position: absolute; left: 0; bottom: -.1em; width: 100%; height: .16em; overflow: visible; }
+  .brush path { fill: none; stroke: #e9a28d; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: stroke .2s; }
+  .word:hover .brush path { stroke: var(--geru); }
+  @media (hover: hover) { .word:hover .roll:not(.out) i { transform: translateY(calc(-.05em * (1 + mod(var(--i), 2)))); } }
+  .word:focus-visible { outline: 2px solid var(--wall); outline-offset: 6px; border-radius: 6px; }
+  .sub { margin-top: clamp(12px, 2.4svh, 26px); max-width: 47rem; text-wrap: balance; color: var(--grey); font-size: clamp(16px, 1.3vw, 18px); }
+  .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: clamp(14px, 2.6svh, 32px) 0 var(--air); }
+  /* Entrance is pure CSS, so the headline never waits for a script */
+  h1, .sub, .acts { animation: up 1s var(--ease) both; } .sub { animation-delay: .1s; } .acts { animation-delay: .18s; }
+  @keyframes up { from { opacity: 0; transform: translateY(22px); } }
+
+  @media (min-width: 761px) and (max-aspect-ratio: 1/1) { .hero { min-height: 0; } }
+  @media (min-width: 761px) and (max-height: 720px) { .hero { --air: 80px; padding-top: 86px; } }
+  @media (max-width: 760px) {
+    .hero { --air: 76px; padding-top: 92px; min-height: min(100svh, 900px); } .sub { font-size: 15.5px; line-height: 1.5; }
+    .line em { display: block; } .line em + em { margin-top: .04em; }
+    .acts .btn { flex: 1 1 auto; justify-content: center; }
+  }
+</style>
+
+<script>
+  import { shops, START } from '../data/shops';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const hero = document.querySelector('.hero') as HTMLElement;
+
+  // The headline word and the street drive each other. It runs by itself until someone takes over.
+  const street = document.querySelector('#bazaar') as HTMLElement;
+  const bays = [...street.querySelectorAll<SVGGElement>('.shop')];
+  const folk = [...street.querySelectorAll<SVGGElement>('.person')];
+  const word = document.querySelector('.word') as HTMLButtonElement;
+  const roll = word.querySelector('.roll') as HTMLElement;
+  const field = street.querySelector('input') as HTMLInputElement;
+  let cur = START, own = false, swap = 0;
+
+  // Narrow screens slide the street so the open shop is in the middle; wide ones only when it sits near the edge
+  function centre(i: number) {
+    const bay = street.querySelector('svg')!.clientWidth / 5, k = Math.min(1, Math.max(0, (5.4 * bay - innerWidth) / (2.4 * bay)));
+    const x = (i - START) * bay, slack = Math.max(0, (5 * bay - innerWidth) / 2), room = Math.max(0, innerWidth / 2 - 1.1 * bay);
+    let pan = -x * k;
+    if (Math.abs(x + pan) > room) pan = Math.sign(x) * room - x;
+    street.style.setProperty('--pan', `${Math.max(-slack, Math.min(slack, pan))}px`);
+  }
+  function setWord(text: string) {
+    clearTimeout(swap);
+    word.setAttribute('aria-label', text);
+    const from = roll.offsetWidth;
+    roll.className = 'roll out';
+    swap = window.setTimeout(() => {
+      roll.style.width = '';
+      roll.replaceChildren(...[...text].map((c, i) => { const el = document.createElement('i'); el.textContent = c; el.style.setProperty('--i', String(i)); return el; }));
+      roll.className = 'roll in';
+      const to = roll.offsetWidth;
+      roll.style.width = `${from}px`; void roll.offsetWidth; roll.style.width = `${to}px`;
+      swap = window.setTimeout(() => { roll.style.width = ''; roll.className = 'roll'; }, 900);
+    }, reduce ? 0 : 230);
+  }
+  function sign() {
+    const name = field.value.trim();
+    street.dataset.open = String(cur);
+    street.dispatchEvent(new CustomEvent('bazaar', { detail: { cur, name } }));
+    bays.forEach((b, i) => {
+      const t = b.querySelector('.name') as SVGTextElement;
+      t.textContent = i === cur && name ? name : shops[i].sign;
+      t.style.fontSize = '';
+      const w = t.getComputedTextLength();
+      if (w > 226) t.style.fontSize = `${(20 * 226) / w}px`;
+    });
+  }
+  function walk() {
+    folk.forEach((p, i) => {
+      const from = new DOMMatrix(getComputedStyle(p).transform).e, at = Number(p.dataset.at), to = (cur - START) * 290 + at, far = Math.abs(to - from);
+      const turn = p.querySelector('.face-to') as SVGGElement, face = (d: number) => { turn.style.transform = `scaleX(${d < 0 ? -1 : 1})`; };
+      p.getAnimations().forEach((a) => a.cancel());
+      p.style.transform = `translateX(${to}px)`;
+      if (reduce || far < 2) { face(-at); return; }
+      face(to - from); p.classList.add('going');
+      const a = p.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: Math.min(3400, 900 + far * 5) + i * 90, easing: 'cubic-bezier(.4, .1, .4, 1)' });
+      a.onfinish = () => { p.classList.remove('going'); face(-at); };
+    });
+  }
+  function open(i: number) {
+    centre(i);
+    if (i === cur) return;
+    cur = i;
+    bays.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); b.setAttribute('tabindex', k === i ? '0' : '-1'); });
+    setWord(shops[i].word); sign(); walk();
+  }
+  const take = (i: number) => { own = true; open((i + shops.length) % shops.length); };
+  bays.forEach((b, i) => {
+    b.addEventListener('click', () => take(i));
+    b.addEventListener('keydown', (e) => { const to = { Enter: i, ' ': i, ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); take(to); bays[cur].focus({ preventScroll: true }); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { own = true; centre(i); } });
+  });
+  word.addEventListener('click', () => take(cur + 1));
+  field.addEventListener('focus', () => { own = true; centre(cur); });
+  field.addEventListener('input', sign);
+  let sx = 0, sy = 0;
+  street.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  street.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) take(cur - Math.sign(dx)); }, { passive: true });
+  addEventListener('resize', () => centre(cur));
+  folk.forEach((p) => { (p.querySelector('.face-to') as SVGGElement).style.transform = `scaleX(${Number(p.dataset.at) > 0 ? -1 : 1})`; });
+
+  // A shop someone chose themselves is already answered when they reach the enquiry form
+  document.querySelector('.acts .btn-fill')!.addEventListener('click', () => {
+    const box = own && document.querySelector<HTMLInputElement>(`[name=run][value="${shops[cur].run}"]`);
+    if (box) { box.checked = true; box.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
+  let watching = true, step = 1;
+  new IntersectionObserver(([e]) => { watching = e.isIntersecting; }).observe(street);
+  if (!reduce) { const auto = setInterval(() => { if (own) clearInterval(auto); else if (watching && !document.hidden && !hero.matches(':hover')) { if (Math.abs(cur + step - START) > 2) step = -step; open(cur + step); } }, 4800); }
+
+  // Swap the drawing for the modelled street once the page has settled
+  const model = () => import('../lib/bazaar3d').then((m) => m.mount(street)).then(() => sign()).catch((e) => console.info('Bazaar: keeping the flat drawing.', e?.message));
+  addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(model, { timeout: 1200 }) : setTimeout(model, 300)));
+</script>

@@ -1,0 +1,93 @@
+---
+// The stage beside the steps is modelled in src/lib/process3d.ts; the pictures here stand in until it loads.
+const steps = [
+  { title: 'Tell us about your business', body: 'A short call or a WhatsApp chat. We learn what you sell, who buys it and what the website needs to do, then send a fixed quote.', art: 'talk' },
+  { title: 'We design and build', body: 'You see the design before we build it. We write the pages for search, connect WhatsApp and your contact form, and test on every screen size.', art: 'build' },
+  { title: 'Launch and get found', body: 'We put the site live, submit it to Google, and set up your Business Profile. Then SEO, social media and video keep new customers coming.', art: 'launch' },
+];
+---
+<div class="proc rv">
+  <div class="col">
+    <h2 id="proc-title" class="h2">From first call to your first <em class="acc">enquiry</em></h2>
+    <ol class="tabs">
+      {steps.map((s, i) => (
+        <li class={i === 0 ? 'on' : ''}><i class="rail" aria-hidden="true"><b></b></i><h3><button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.title}</button></h3><p>{s.body}</p></li>
+      ))}
+    </ol>
+    <button type="button" class="hold">Pause</button>
+  </div>
+  <div class="side">
+  <div class="stage" aria-hidden="true">
+    {steps.map((s, i) => (
+      <img class={`step-art ${i === 0 ? 'show' : ''}`} src={`/scenes/${s.art}.webp`} alt="" width="1254" height="1226" loading="lazy" decoding="async" />
+    ))}
+  </div>
+  <a class="credit" href="https://www.openstreetmap.org/copyright" rel="noopener">Map data © OpenStreetMap contributors</a>
+  </div>
+</div>
+
+<style>
+  .proc { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 72px); align-items: stretch; }
+  .col { display: flex; flex-direction: column; }
+  .tabs { list-style: none; padding: 0; margin: 32px 0 0 -8px; display: flex; flex-direction: column; gap: 10px; }
+  .tabs li { position: relative; padding: 18px 20px 20px 26px; border-radius: 14px; transition: background .4s; }
+  .tabs li.on { background: var(--soft); }
+  .rail { position: absolute; left: 8px; top: 20px; bottom: 20px; width: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .rail b { position: absolute; inset: 0; border-radius: 2px; background: var(--geru); transform: scaleY(0); transform-origin: top; }
+  .on .rail b { transform: none; }
+  .auto .on .rail b { animation: fill 6.5s linear both; }
+  .auto.wait .on .rail b { animation-play-state: paused; }
+  @keyframes fill { from { transform: scaleY(0); } to { transform: none; } }
+  .tabs h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; }
+  .tabs button { font: inherit; letter-spacing: inherit; color: var(--grey); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; transition: color .3s; }
+  .tabs button::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+  .on button, .tabs li:hover button { color: var(--ink); }
+  .tabs button:focus-visible { outline: 0; } .tabs button:focus-visible::after { outline: 2px solid var(--wall); outline-offset: 2px; }
+  .tabs p { margin-top: 6px; color: var(--grey); font-size: 16px; max-width: 42ch; }
+  .hold { align-self: flex-start; margin: 6px 0 0 10px; padding: 10px 8px; font: 500 14px var(--sans); color: var(--grey); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .hold:hover { color: var(--geru); } .hold:focus-visible { outline: 2px solid var(--wall); outline-offset: 3px; }
+  .side { position: relative; display: grid; }
+  .credit { position: absolute; right: 4px; top: 100%; padding: 8px 0; font-size: 12px; color: var(--grey); text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .3s; } .credit:hover { text-decoration: underline; }
+  .side.mapped .credit { opacity: 1; visibility: visible; }
+  .stage { position: relative; min-height: 560px; border-radius: 20px; background: #fdf1eb; overflow: hidden; }
+  .step-art { position: absolute; inset: 0; opacity: 0; transform: translateY(16px) scale(.985); transition: opacity .45s, transform .7s var(--ease); }
+  .step-art.show { opacity: 1; transform: none; }
+  .step-art { width: 100%; height: 100%; object-fit: cover; }
+  .stage :global(.scene) { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--in, 1); }
+  .stage:global(.is3d) .step-art { visibility: hidden; }
+  @media (max-width: 960px) { .proc { grid-template-columns: 1fr; } .col { display: contents; } .h2 { order: -2; } .side { order: -1; } .stage { min-height: 360px; } .tabs { margin: 0; } .hold { justify-self: start; margin-top: 0; } .tabs p { max-width: 62ch; } }
+</style>
+
+<script>
+  import { near } from '../lib/near';
+  const root = document.querySelector<HTMLElement>('.proc')!;
+  const items = [...root.querySelectorAll<HTMLElement>('.tabs li')];
+  const arts = [...root.querySelectorAll<HTMLElement>('.step-art')];
+  const hold = root.querySelector<HTMLButtonElement>('.hold')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let model: ReturnType<typeof import('../lib/process3d')['mount']> | undefined, now = 0, stopped = still, hover = false, seen = false;
+
+  const state = () => { root.classList.toggle('auto', !stopped); root.classList.toggle('wait', hover || !seen); };
+  function go(i: number) {
+    now = i;
+    items.forEach((el, k) => { el.classList.toggle('on', k === i); el.querySelector('button')!.setAttribute('aria-pressed', String(k === i)); });
+    arts.forEach((el, k) => el.classList.toggle('show', k === i));
+    root.querySelector('.side')!.classList.toggle('mapped', i === 2);
+    model?.play(i);
+  }
+  root.addEventListener('animationend', (e) => { if (e.animationName.startsWith('fill')) go((now + 1) % items.length); });
+  items.forEach((el, i) => el.querySelector('button')!.addEventListener('click', () => { setStopped(true); go(i); }));
+  function setStopped(v: boolean) { stopped = v; hold.textContent = v ? 'Play' : 'Pause'; state(); }
+  hold.addEventListener('click', () => {
+    setStopped(!stopped);
+    if (stopped) model?.pause(); else go(now);
+  });
+  hold.hidden = still;
+  const col = root.querySelector('.tabs')!;
+  col.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') { hover = true; state(); } });
+  col.addEventListener('pointerleave', () => { hover = false; state(); });
+  new IntersectionObserver(([e]) => { const first = e.isIntersecting && !seen; seen = e.isIntersecting; state(); if (first && !stopped) model?.play(now); }, { threshold: 0.25 }).observe(root);
+  state();
+  const streets = () => fetch('/scenes/jaipur-map.bin').then((r) => (r.ok ? r.arrayBuffer() : undefined)).catch(() => undefined);
+  near(root, () => Promise.all([import('../lib/process3d'), streets()]).then(([m, map]) => { model = m.mount(root.querySelector('.stage')!, map); if (now) model.play(now); }));
+</script>

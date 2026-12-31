@@ -1,0 +1,27 @@
+---
+import { faqs } from '../data/services';
+---
+<div class="chat-faq rv">
+  {faqs.map((f, i) => (
+    <details name="faq" open={i === 0}>
+      <summary><span>{f.q}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10"/><path d="M3 8h10"/></svg></summary>
+      <div class="reply"><p>{f.a}</p></div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .chat-faq { display: flex; flex-direction: column; gap: 10px; }
+  summary { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; cursor: pointer; list-style: none; border-radius: 20px 20px 20px 5px; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { padding: 12px 18px; border-radius: 20px 20px 20px 5px; background: #f8eeea; font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; transition: background .25s, color .25s; }
+  summary:hover span, details[open] summary span { background: var(--rose); color: var(--geru); }
+  summary svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--grey); stroke-width: 1.6; stroke-linecap: round; transition: rotate .4s var(--ease); }
+  summary svg path { transition: opacity .25s; }
+  details[open] summary svg { rotate: 90deg; } details[open] summary svg path:last-child { opacity: 0; }
+  .reply { display: flex; justify-content: flex-end; padding: 10px 0 14px 48px; }
+  .reply p { position: relative; max-width: 46ch; padding: 14px 20px; border-radius: 20px 20px 5px 20px; background: var(--geru); color: #fff; font-size: 16px; line-height: 1.55; transform-origin: 100% 100%; }
+  details[open] .reply p { animation: send .55s var(--ease) both; }
+  @keyframes send { from { opacity: 0; transform: translateY(14px) scale(.92); } }
+  @media (max-width: 640px) { .reply { padding-left: 24px; } summary span { font-size: 16px; padding: 11px 16px; } }
+</style>

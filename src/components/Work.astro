@@ -1,0 +1,80 @@
+---
+// A row of equal project cards that runs off the edge of the screen. Swipe, scroll or use the arrows.
+import { Image } from 'astro:assets';
+import Heritage from './Heritage.astro';
+import { work } from '../data/work';
+---
+<div class="wrap top">
+  <Heritage kind="lake" />
+  <div>
+    <h2 id="work-title" class="h2">Real websites, <em class="acc">live</em> today</h2>
+    <p class="lede">Designed and built by us. Open any of them and look around.</p>
+  </div>
+  <div class="arrows">
+    <button type="button" data-dir="-1" aria-label="Previous websites" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+    <button type="button" data-dir="1" aria-label="More websites"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+  </div>
+</div>
+<ul class="rail rv">
+  {work.map((w) => (
+    <li>
+      <a class="site" href={w.url} target="_blank" rel="noopener" style={`--tint:${w.tint}`}>
+        <div class="cap">
+          <div><h3>{w.name}</h3><p>{w.kind}</p></div>
+          <span class="go"><span>Visit site</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+        </div>
+        <div class="desk"><Image src={w.img} alt={`${w.name} website home page`} widths={[480, 720, 1100]} sizes="(max-width: 640px) 75vw, 560px" quality={80} loading="lazy" /></div>
+        <div class="phone" aria-hidden="true"><Image src={w.phone} alt="" width={360} quality={80} loading="lazy" /></div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .top { position: relative; isolation: isolate; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  .top .h2 { max-width: none; } .top .lede { margin-top: 14px; max-width: 60ch; }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { display: grid; place-content: center; width: 50px; height: 50px; border-radius: 50%; border: 1px solid #e9cdc2; background: #fff; color: var(--geru); cursor: pointer; transition: background .25s, color .25s, border-color .25s, opacity .25s; }
+  .arrows svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .arrows button:hover:not(:disabled) { background: var(--geru); border-color: var(--geru); color: #fff; }
+  .arrows button:disabled { opacity: .35; cursor: default; } .arrows button:focus-visible { outline: 2px solid var(--wall); outline-offset: 3px; }
+
+  .rail { --edge: max(16px, (100% - 1200px) / 2); list-style: none; display: flex; gap: 20px; padding: 4px var(--edge) 24px; margin: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  li { flex: none; width: min(680px, 82vw); scroll-snap-align: start; }
+  .site { position: relative; display: block; height: 560px; padding: 30px 32px; border-radius: 24px; background: var(--tint); overflow: hidden; }
+  .site:focus-visible { outline-offset: -4px; }
+  .cap { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  h3 { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; } .cap p { margin-top: 5px; font-size: 16px; line-height: 1.4; color: #544c48; }
+  .go { display: flex; align-items: center; justify-content: flex-end; height: 44px; min-width: 44px; border-radius: 22px; background: #fff; color: var(--geru); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background .3s, color .3s; }
+  .go span { max-width: 0; overflow: hidden; opacity: 0; transition: max-width .45s var(--ease), opacity .3s, padding .45s var(--ease); }
+  .go svg { flex: none; width: 18px; margin-inline: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .site:hover .go, .site:focus-visible .go { background: var(--geru); color: #fff; }
+  .site:hover .go span, .site:focus-visible .go span { max-width: 90px; padding-left: 18px; opacity: 1; } .site:hover .go svg, .site:focus-visible .go svg { margin-left: 6px; }
+
+  /* desktop view runs off the bottom of the card; the phone stands in front of it */
+  .desk { position: absolute; left: 32px; right: 84px; top: 136px; height: 440px; border-radius: 12px 12px 0 0; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -24px rgba(24,21,19,.35); }
+  .desk :global(img) { width: 100%; height: auto; transition: transform 1s var(--ease); }
+  .phone { position: absolute; right: 32px; bottom: -34px; width: 166px; border-radius: 26px; border: 5px solid #201512; background: #201512; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.45), 0 24px 44px -18px rgba(24,21,19,.5); transition: transform .7s var(--ease); }
+  .phone :global(img) { width: 100%; height: auto; border-radius: 21px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .site:hover .phone, .site:focus-visible .phone { transform: translateY(-14px); }
+    .site:hover .desk :global(img), .site:focus-visible .desk :global(img) { transform: translateY(calc(424px - 100%)); transition: transform 7s cubic-bezier(.45, .05, .55, .95) .15s; }
+  }
+  @media (max-width: 640px) {
+    .top { margin-bottom: 28px; } .arrows { display: none; }
+    .rail { gap: 12px; } .site { height: 430px; padding: 22px 20px; border-radius: 20px; } h3 { font-size: 23px; }
+    .desk { left: 20px; right: 44px; top: 112px; height: 330px; } .desk :global(img) { width: 135%; max-width: none; }
+    .phone { right: 18px; width: 122px; border-radius: 20px; border-width: 4px; } .phone :global(img) { border-radius: 16px; }
+  }
+</style>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('.rail')!;
+  const arrows = [...document.querySelectorAll<HTMLButtonElement>('.arrows button')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sync = () => { arrows[0].disabled = rail.scrollLeft < 8; arrows[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8; };
+  arrows.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.dir) * (rail.firstElementChild!.clientWidth + 20), behavior: calm ? 'auto' : 'smooth' })));
+  rail.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync); sync();
+</script>
